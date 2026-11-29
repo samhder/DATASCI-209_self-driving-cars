@@ -39,6 +39,7 @@
     header.innerHTML = `
       <h1>NHTSA Assisted Driving & Self-Driving Incident Reports by Vehicle Brand</h1>
       <h2>Crashes by Vehicle Brand — Assisted Driving vs Self-Driving</h2>
+      <p>Select an option in the dropdown to show incident data for a specific make.</p>
     `;
     return header;
   }
@@ -385,24 +386,33 @@
       .append("g")
       .attr("transform", `translate(${margin.left},${margin.top})`);
 
-    // X scale: time
+    // X scale: time — span the first to the last month that has data
+    // (with a month of padding on each side so the end points aren't clipped),
+    // so the axis lines up with the monthly points.
+    const firstMonth = d3.timeMonth.floor(minDate);
+    const lastMonth = d3.timeMonth.ceil(maxDate);
     const x = d3
       .scaleTime()
-      .domain([d3.timeMonth.floor(minDate), d3.timeMonth.offset(maxDate, 1)])
+      .domain([
+        d3.timeMonth.offset(firstMonth, -1),
+        d3.timeMonth.offset(lastMonth, 1),
+      ])
       .range([0, innerWidth]);
 
     // Y scale: incident count
     const yMax = d3.max(series, (s) => d3.max(s.points, (p) => p.count));
     const y = d3.scaleLinear().domain([0, yMax]).nice().range([innerHeight, 0]);
 
-    // X axis (month)
+    // X axis (month) — ticks fall on every other data month so each tick
+    // lines up exactly with a point on the lines.
+    const tickMonths = allMonths.filter((_, i) => i % 2 === 0);
     g.append("g")
       .attr("class", "axis")
       .attr("transform", `translate(0,${innerHeight})`)
       .call(
         d3
           .axisBottom(x)
-          .ticks(d3.timeMonth.every(2))
+          .tickValues(tickMonths)
           .tickFormat(d3.timeFormat("%b %Y")),
       )
       .selectAll("text")
