@@ -19,7 +19,7 @@
     const outcomeNames = { all: 'Crash involvements', injury: 'Injury-crash involvements', fatal: 'Fatal-crash involvements' };
     const pageTitles = { all: 'Crashes', injury: 'Injury Crashes', fatal: 'Fatal Crashes' };
     let outcome = 'all';
-    const selectedLocations = new Set();
+    let selectedLocation = 'all';
     let data = datasets.all.quarters;
     let human = datasets.all.annual;
     let human2024 = human.find(d => d.year === 2024);
@@ -62,7 +62,6 @@
       ];
     }
 
-    const areaLabel = () => [...selectedLocations].map(key => locations[key].label).join(' + ');
     const driverReference = () => regionalBenchmark || human.find(d => d.year === hoveredHumanYear) || human2024;
     const driverHeading = d => 'All drivers · ' + (regionalBenchmark ? 'Published benchmark' : d.year);
     const driverValues = d => regionalBenchmark ? [
@@ -75,7 +74,7 @@
 
     function showDriver(event, d) {
       showTooltip(event, driverHeading(d), [
-        regionalBenchmark ? areaLabel() : 'Nationwide',
+        regionalBenchmark ? locations[selectedLocation].label : 'Nationwide',
         ...driverValues(d).map(([label, value]) => label + ' · ' + value)
       ]);
     }
@@ -346,43 +345,32 @@
         return String(this.dataset.outcome === outcome);
       });
       d3.selectAll('[data-location]').attr('aria-pressed', function () {
-        return String(this.dataset.location === 'all' ? selectedLocations.size === 0 : selectedLocations.has(this.dataset.location));
+        return String(this.dataset.location === selectedLocation);
       });
       human = datasets[outcome].annual;
       human2024 = human.find(d => d.year === 2024);
       data = datasets[outcome].quarters;
-      const selectedAreas = [...selectedLocations].map(key => locations[key]);
-      if (selectedAreas.length) {
+      const area = locations[selectedLocation];
+      regionalBenchmark = null;
+      if (area) {
+        regionalBenchmark = driverBenchmarks[selectedLocation][outcome];
         const countKey = { all: 'crashes', injury: 'injury_crashes', fatal: 'fatal_crashes' }[outcome];
-        data = selectedAreas[0].quarters.map(quarter => {
-          const rows = selectedAreas.map(area => area.quarters.find(d => d.quarter === quarter.quarter));
-          const crashes = d3.sum(rows, d => d[countKey]);
-          const miles = d3.sum(rows, d => d.miles);
-          return {
-            quarter: quarter.quarter, crashes, miles,
-            miles_millions: miles / 1e6, rate: crashes / miles * 1e6
-          };
-        });
+        data = area.quarters.map(row => ({
+          ...row, crashes: row[countKey], rate: row[countKey] / row.miles * 1e6
+        }));
       }
       if (!data.some(d => d.quarter === selected)) selected = null;
-      regionalBenchmark = null;
-      if (selectedLocations.size) {
-        const totalMiles = d3.sum(data, d => d.miles);
-        const expectedCrashes = d3.sum([...selectedLocations], key =>
-          driverBenchmarks[key][outcome].rate * d3.sum(locations[key].quarters, d => d.miles) / 1e6);
-        regionalBenchmark = { rate: expectedCrashes / (totalMiles / 1e6) };
-      }
       humanFit = regionalBenchmark ? () => regionalBenchmark.rate : fitLine(human, d => d.year);
       waymoFit = fitLine(data, quarterYear);
       d3.select('.waymo-page h1').text(pageTitles[outcome] + ' per Million Miles Driven');
-      d3.select('#location-coverage').text(selectedLocations.size
+      d3.select('#location-coverage').text(area
         ? 'Available quarters · ' + data[0].quarter + '–' + data[data.length - 1].quarter
         : '');
-      d3.select('#waymo-source-note').text(!selectedLocations.size
+      d3.select('#waymo-source-note').text(!area
         ? 'Waymo uses police-reported vehicle involvements and rider-only miles.'
         : 'Location histories use the earlier named service areas and their matching counties.');
       d3.select('#driver-reference-note').text(regionalBenchmark
-        ? 'All drivers uses a fixed, published county benchmark. Combined locations are weighted by Waymo miles over the displayed quarters.'
+        ? 'All drivers uses a fixed, published county benchmark.'
         : 'All drivers covers nationwide motor-vehicle traffic. The rate arrow defaults to 2024 and follows hovered years.');
       d3.select('#us-source-note').text(regionalBenchmark
         ? 'Regional rates use Waymo CSV3 non-dynamic benchmarks; injury uses the observed rate without an underreporting correction. These are reference levels, not annual trends.'
@@ -397,10 +385,7 @@
       applyFilters();
     });
     d3.selectAll('[data-location]').on('click', event => {
-      const key = event.currentTarget.dataset.location;
-      if (key === 'all') selectedLocations.clear();
-      else if (selectedLocations.has(key)) selectedLocations.delete(key);
-      else selectedLocations.add(key);
+      selectedLocation = event.currentTarget.dataset.location;
       applyFilters();
     });
     let previousWidth;
