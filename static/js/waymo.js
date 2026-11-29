@@ -2,8 +2,13 @@
   'use strict';
   const trajectory = d3.select('#trajectory-chart');
   const comparison = d3.select('#comparison-chart');
-  const waymoColor = '#b66a35';
-  const humanColor = '#426b9a';
+  let waymoColor = '#b4622b';
+  let humanColor = '#3d6594';
+  function readSeriesColors() {
+    const styles = getComputedStyle(document.documentElement);
+    waymoColor = styles.getPropertyValue('--waymo').trim() || waymoColor;
+    humanColor = styles.getPropertyValue('--drivers').trim() || humanColor;
+  }
 
   Promise.all([
     d3.json('/static/data/waymo-quarterly.json'),
@@ -331,6 +336,7 @@
       humanHovered = false;
       hoveredHumanYear = null;
       tooltip.attr('hidden', true);
+      readSeriesColors();
       renderComparison(width, width < 600);
       renderTrajectory(width, width < 600);
       updateHighlights();
@@ -398,6 +404,10 @@
       applyFilters();
     });
     let previousWidth;
+    const rerenderForTheme = () => { if (previousWidth) render(previousWidth); };
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rerenderForTheme);
+    new MutationObserver(rerenderForTheme)
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     new ResizeObserver(([entry]) => {
       const width = Math.max(300, Math.floor(entry.contentRect.width));
       if (width === previousWidth) return;

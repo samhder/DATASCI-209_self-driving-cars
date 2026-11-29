@@ -2,6 +2,10 @@
 {% block title %}Waymo Crash Rates | {% endblock %}
 {% block head %}
 {{ super() }}
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;600;700&display=swap"
+/>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/waymo.css') }}" />
 <script defer src="{{ url_for('static', filename='js/waymo.js') }}"></script>
 {% endblock %}
@@ -9,14 +13,6 @@
 <main class="wrap waymo-page">
   <h1>Crashes per Million Miles Driven</h1>
   <p class="waymo-subtitle">Waymo vs. All Drivers</p>
-  <div
-    id="comparison-chart"
-    aria-label="All drivers and Waymo police-reported crash involvements per million miles"
-  ></div>
-  <div
-    id="trajectory-chart"
-    aria-label="Quarterly Waymo crashes versus miles driven"
-  ></div>
   <div class="waymo-filters">
     <fieldset class="filter-field">
       <legend>Crash outcome</legend>
@@ -36,13 +32,21 @@
     </fieldset>
     <span id="location-coverage" role="status"></span>
   </div>
+  <div
+    id="comparison-chart"
+    aria-label="All drivers and Waymo police-reported crash involvements per million miles"
+  ></div>
+  <div
+    id="trajectory-chart"
+    aria-label="Quarterly Waymo crashes versus miles driven"
+  ></div>
   <div id="waymo-tooltip" role="tooltip" hidden>
     <strong></strong>
   </div>
 </main>
 {% endblock %}
 {% block footer %}
-<footer class="wrap">
+<footer class="wrap waymo-footer">
   <p>DATASCI 209, UC Berkeley MIDS</p>
   <p>Group 4: Paul Terrasi, Rich Shelby, Sam Der, Solomon Azariah</p>
   <p>

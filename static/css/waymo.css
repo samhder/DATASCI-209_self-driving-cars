@@ -1,35 +1,128 @@
-.waymo-page {
-  padding-top: 24px;
+/* Waymo page. Controls first, then the two charts sitting on the page.
+   Overpass (a Highway Gothic descendant) for headings and chart numbers;
+   Inter for running text. Series colors live here so the charts
+   follow the light/dark theme. */
+:root {
+  --waymo: #b4622b;
+  --drivers: #3d6594;
+  --font-head: "Overpass", "Inter", system-ui, sans-serif;
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --waymo: #e3925c;
+    --drivers: #82a9db;
+  }
+}
+:root[data-theme="dark"] {
+  --waymo: #e3925c;
+  --drivers: #82a9db;
+}
+
+.waymo-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 36px;
+  padding-bottom: 32px;
+}
+
 .waymo-page h1 {
-  margin: 0 0 6px;
+  margin: 0 0 -16px;
+  font-family: var(--font-head);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
 }
 .waymo-subtitle {
-  margin: 0 0 24px;
+  margin: 0;
   color: var(--text2);
   font-size: 18px;
 }
-#comparison-chart,
-#trajectory-chart {
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
+
+/* filters */
+.waymo-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 24px;
+}
+.waymo-filters .filter-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.waymo-filters legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.segmented-control {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--grid);
+}
+.segmented-control button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text2);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.segmented-control button:hover {
+  color: var(--ink);
+}
+.segmented-control button[aria-pressed="true"] {
   background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--fg) 14%, transparent);
 }
-#comparison-chart {
-  margin-bottom: 14px;
+.segmented-control button:focus-visible {
+  outline: 2px solid var(--rain);
+  outline-offset: 1px;
 }
+#location-coverage {
+  grid-column: 1 / -1;
+  color: var(--text2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#location-coverage:empty {
+  display: none;
+}
+
+/* charts sit directly on the page */
 #trajectory-chart {
-  margin-bottom: 16px;
+  padding-top: 20px;
 }
 .waymo-page svg {
   display: block;
   width: 100%;
   height: auto;
 }
+.waymo-page svg text,
+.waymo-page .axis text {
+  font-family: var(--font-head);
+  font-variant-numeric: tabular-nums;
+}
 .waymo-page .axis {
   color: var(--text2);
   font-size: 12px;
+}
+.waymo-page .axis .domain,
+.waymo-page .axis .tick line {
+  stroke: var(--line);
 }
 .waymo-page .axis-label,
 .waymo-page .point-label,
@@ -37,12 +130,19 @@
   fill: var(--ink);
 }
 .waymo-page .axis-label {
-  font-size: 14px;
+  fill: var(--text2);
+  font-size: 13px;
 }
 .waymo-page .point-label,
-.waymo-page .series-label {
+.waymo-page .series-label,
+.waymo-page .human-reference-label {
   font-size: 12px;
+  font-weight: 600;
   pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 .waymo-page .grid line {
   stroke: var(--grid);
@@ -51,7 +151,9 @@
   display: none;
 }
 .waymo-page .point,
-.waymo-page .human-benchmark {
+.waymo-page .human-benchmark,
+.waymo-page .regional-benchmark,
+.waymo-page .regression {
   cursor: pointer;
 }
 .waymo-page svg:focus,
@@ -59,7 +161,6 @@
 .waymo-page .human-benchmark:focus {
   outline: none;
 }
-
 .waymo-page .point,
 .waymo-page .human-point {
   stroke: transparent;
@@ -67,10 +168,19 @@
   touch-action: manipulation;
 }
 .waymo-page .point:focus-visible,
-.waymo-page .human-point:focus-visible {
+.waymo-page .human-point:focus-visible,
+.waymo-page .human-benchmark:focus-visible,
+.waymo-page .regional-benchmark:focus-visible,
+.waymo-page .regression:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
+.waymo-page .human-line,
+.waymo-page .waymo-rate-line {
+  pointer-events: none;
+  transition: opacity 120ms;
+}
+
 #waymo-tooltip {
   position: fixed;
   z-index: 20;
@@ -80,108 +190,42 @@
   border-radius: 8px;
   color: var(--fg);
   background: var(--tipbg);
-  box-shadow: 0 3px 14px #0002;
-  font-size: 12px;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--fg) 16%, transparent);
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 #waymo-tooltip strong {
   display: block;
   margin-bottom: 4px;
+  color: var(--ink);
+  font-family: var(--font-head);
+}
+
+/* footer */
+.waymo-footer {
+  padding-top: 24px;
+}
+.waymo-footer p {
+  max-width: 80ch;
+}
+
+@media (max-width: 760px) {
+  .waymo-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 600px) {
+  .waymo-page {
+    padding-top: 24px;
+  }
+  .segmented-control button {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
   .waymo-page .point,
   .waymo-page .human-point {
     stroke-width: 2px;
   }
-  #comparison-chart,
-  #trajectory-chart {
-    padding: 8px 4px;
-  }
-}
-
-.waymo-page .human-reference-label {
-  font-size: 12px;
-}
-.waymo-page .human-benchmark:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-}
-
-.waymo-page .human-line,
-.waymo-page .waymo-rate-line {
-  pointer-events: none;
-  transition: opacity 120ms;
-}
-.waymo-page .regression {
-  cursor: pointer;
-}
-.waymo-page .regression:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-}
-
-.waymo-filters {
-  display: grid;
-  gap: 12px;
-  margin: 0 18px 20px;
-}
-.waymo-filters .filter-field {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.waymo-filters legend {
-  margin-bottom: 5px;
-  padding: 0;
-  color: var(--text2);
-  font-size: 12px;
-}
-.segmented-control {
-  display: flex;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-}
-.segmented-control button {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 42px;
-  padding: 8px 10px;
-  border: 0;
-  background: var(--card);
-  color: var(--text2);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.segmented-control button + button {
-  border-left: 1px solid var(--line);
-}
-.segmented-control button:hover {
-  background: var(--grid);
-}
-.segmented-control button[aria-pressed="true"] {
-  background: var(--pale);
-  color: var(--ink);
-  font-weight: 600;
-}
-.segmented-control button:focus-visible {
-  outline: 2px solid var(--rain);
-  outline-offset: -3px;
-}
-#location-coverage {
-  color: var(--text2);
-  font-size: 12px;
-}
-#location-coverage:empty {
-  display: none;
-}
-
-.waymo-page .regional-benchmark {
-  cursor: pointer;
-}
-.waymo-page .regional-benchmark:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
 }
