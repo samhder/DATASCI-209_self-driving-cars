@@ -71,32 +71,6 @@
   outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
-.chart-details {
-  margin: -4px 0 20px;
-  padding: 0 18px;
-}
-#quarter-readout {
-  margin-top: 16px;
-}
-.readout-quarter {
-  color: var(--ink);
-}
-#quarter-readout dl {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin: 10px 0;
-}
-#quarter-readout dt {
-  color: var(--text2);
-  font-size: 12px;
-}
-#quarter-readout dd {
-  margin: 2px 0 0;
-  color: var(--ink);
-  font-size: 19px;
-  font-variant-numeric: tabular-nums;
-}
 #waymo-tooltip {
   position: fixed;
   z-index: 20;
@@ -122,12 +96,6 @@
   #comparison-chart,
   #trajectory-chart {
     padding: 8px 4px;
-  }
-  .chart-details {
-    padding: 0 10px;
-  }
-  #quarter-readout dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -208,15 +176,6 @@
 }
 #location-coverage:empty {
   display: none;
-}
-
-.readout-context {
-  display: block;
-  min-height: 2.8em;
-  margin-top: 3px;
-  color: var(--text2);
-  font-size: 12px;
-  line-height: 1.4;
 }
 
 .waymo-page .regional-benchmark {

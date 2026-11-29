@@ -9,13 +9,6 @@
 <main class="wrap waymo-page">
   <h1>Crashes per Million Miles Driven</h1>
   <p class="waymo-subtitle">Waymo vs. All Drivers</p>
-  <div class="chart-details">
-    <section id="quarter-readout" aria-label="Waymo quarter details">
-      <strong class="readout-quarter"></strong>
-      <span class="readout-context"></span>
-      <dl></dl>
-    </section>
-  </div>
   <div
     id="comparison-chart"
     aria-label="All drivers and Waymo police-reported crash involvements per million miles"
@@ -36,7 +29,7 @@
     <fieldset class="filter-field">
       <legend>Locations</legend>
       <div class="segmented-control" id="waymo-location">
-        <button type="button" data-location="all" aria-pressed="true">All locations</button>
+        <button type="button" data-location="all" aria-pressed="true">All U.S.</button>
         <button type="button" data-location="la" aria-pressed="false">Los Angeles</button>
         <button type="button" data-location="phoenix" aria-pressed="false">Phoenix</button>
       </div>

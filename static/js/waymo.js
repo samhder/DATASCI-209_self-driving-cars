@@ -21,12 +21,10 @@
     let regionalBenchmark = null;
     let hoveredHumanYear = null;
     let updateBenchmark = () => {};
-    const defaultQuarter = data[data.length - 1].quarter;
     let selected = null;
     let hovered = null;
     let focused = null;
     let humanHovered = false;
-    const readout = d3.select('#quarter-readout');
     const tooltip = d3.select('#waymo-tooltip');
     const formatCount = d3.format(',');
     const formatRate = rate => rate.toFixed(outcome === 'fatal' ? 3 : 2);
@@ -95,28 +93,6 @@
         });
     }
 
-    function updateReadout() {
-      const active = data.find(d => d.quarter === (hovered || focused || selected || defaultQuarter));
-      const driver = humanHovered ? driverReference() : null;
-      readout.select('.readout-quarter').text(driver ? driverHeading(driver) : 'Waymo ' + active.quarter);
-      const areaText = selectedLocations.size ? areaLabel() : driver ? 'Nationwide' : 'All locations';
-      const outcomeText = { all: 'All police-reported crashes', injury: 'Injury crashes', fatal: 'Fatal crashes' }[outcome];
-      readout.select('.readout-context').text(areaText + ' · ' + outcomeText);
-      const values = driver ? driverValues(driver) : quarterDetails(active);
-      readout.select('dl').selectAll('div.metric').data(values).join(
-        enter => {
-          const metric = enter.append('div').attr('class', 'metric');
-          metric.append('dt');
-          metric.append('dd');
-          return metric;
-        }
-      ).call(metrics => {
-        metrics.select('dt').text(d => d[0]);
-        metrics.select('dd').text(d => d[1]);
-      });
-
-    }
-
     function updateHighlights() {
       const active = hovered || focused || selected;
       d3.select('.waymo-page').selectAll('.point')
@@ -129,7 +105,6 @@
         .attr('r', d => d.year === (hoveredHumanYear ?? 2024) && humanHovered ? 7 : 5);
       trajectory.select('.human-reference-line').attr('stroke-width', humanHovered ? 3.5 : 2);
       updateBenchmark();
-      updateReadout();
     }
 
     function moveTooltip(event) {
@@ -431,6 +406,6 @@
     }).observe(trajectory.node());
   }).catch(error => {
     console.error(error);
-    d3.select('#quarter-readout').text('Chart data could not load. Please reload the page.');
+    comparison.attr('role', 'alert').text('Chart data could not load. Please reload the page.');
   });
 })();
