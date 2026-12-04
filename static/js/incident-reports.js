@@ -39,7 +39,8 @@
     header.innerHTML = `
       <h1>NHTSA Assisted Driving & Self-Driving Incident Reports by Vehicle Brand</h1>
       <h2>Crashes by Vehicle Brand — Assisted Driving vs Self-Driving</h2>
-      <p>Select an option in the dropdown to show incident data for a specific make.</p>
+      <p>Select an option in the dropdown to show incident data for a specific make.
+      Some brands have less data than others depending on how recently they introduced assisted driving features.</p>
     `;
     return header;
   }
@@ -303,7 +304,7 @@
     series.forEach((s, i) => {
       const row = legend
         .append("g")
-        .attr("transform", `translate(0,${i * 24})`);
+        .attr("transform", `translate(-12,${i * 24})`);
       row
         .append("rect")
         .attr("width", 16)
@@ -428,7 +429,7 @@
     // X axis title
     g.append("text")
       .attr("x", innerWidth / 2)
-      .attr("y", innerHeight + 80)
+      .attr("y", innerHeight + 90)
       .attr("fill", "var(--ink)")
       .attr("text-anchor", "middle")
       .text("Incident Month");
