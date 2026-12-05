@@ -10,9 +10,9 @@ def index():
 def w209():
     return render_template('w209.html')
 
-@app.route('/nhtsa-adas-ads')
-def nhtsa_adas_ads():
-    return render_template('nhtsa_adas_ads.html')
+@app.route('/incident-reports')
+def incident_reports():
+    return render_template('incident_reports.html')
 
 @app.route('/nhtsa-adas-ads-traffic')
 def nhtsa_adas_ads_traffic():

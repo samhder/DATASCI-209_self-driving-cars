@@ -1,0 +1,17 @@
+{% extends "layout.html" %} {% block title %}NHTSA Assisted Driving &
+Self-Driving Incidents by Vehicle Brand{% endblock %} {% block head %} {{
+super() }}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/incident-reports.css') }}"
+/>
+<script
+  defer
+  src="{{ url_for('static', filename='js/incident-reports.js') }}"
+></script>
+{% endblock %} {% block body %}
+<main>
+  <div id="container" class="wrap"></div>
+</main>
+{% endblock %}
+1
