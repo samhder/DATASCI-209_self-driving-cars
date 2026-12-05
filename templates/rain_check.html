@@ -1,10 +1,17 @@
 {% extends "layout.html" %} {% block title %}Robotaxi Rain Check{% endblock %}
 {% block head %} {{ super() }}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/rain-check.css') }}"
+/>
 <script>
   window.RAIN_CHECK_DATA =
     "{{ url_for('static', filename='data/rain-check.json') }}";
 </script>
-<script src="{{ url_for('static', filename='js/rain-check.js') }}"></script>
+<script
+  defer
+  src="{{ url_for('static', filename='js/rain-check.js') }}"
+></script>
 
 {% endblock %} {% block body %}
 <div class="tip" id="tip"></div>
@@ -12,6 +19,13 @@
   <div class="sun"></div>
   <div class="clouds"></div>
   <div class="rain"></div>
+</div>
+<div class="nowbar" id="nowbar" hidden>
+  <div class="nowin">
+    <span class="nowcity" id="nowCity"></span>
+    <span class="nowwx" id="nowWx" role="group" aria-label="Weather"></span>
+    <button class="nowchg" id="nowChange" type="button">Change city</button>
+  </div>
 </div>
 <div class="wrap">
   <div class="top">
@@ -56,10 +70,16 @@
         <div class="map" id="map"></div>
         <div class="maprow">
           <div class="chips" id="cityPick"></div>
-          <button class="ctl play" id="mapPlay">
-            ▶ Watch the fleets spread, 2021 to 2026
-          </button>
         </div>
+        <p class="maphist">
+          <button class="histbtn" id="mapPlay" type="button">
+            ▶ Replay the map, 2021 to 2026
+          </button>
+          <span id="mapPlayNote"
+            >Shows reports building up in every city. Your choice stays as it
+            is.</span
+          >
+        </p>
       </div>
       <div class="q">
         <p class="lbl">What is the weather?</p>
@@ -72,6 +92,7 @@
   <section class="answer" id="answer" aria-live="polite">
     <div class="where" id="aWhere"></div>
     <h2 id="aHead"></h2>
+    <div class="score" id="aScore"></div>
     <p class="sub" id="aSub"></p>
     <div class="sure" id="aSure"></div>
     <div class="tiles" id="tiles"></div>
@@ -79,75 +100,83 @@
   </section>
 
   <section class="why">
-    <h2>Why we say that</h2>
-    <p class="intro">
-      Three pictures, one idea each. Every dot is a real crash report.
-    </p>
-
-    <div class="card" id="cardRings">
-      <div class="ch">
-        <div class="ic" id="icRings"></div>
-        <div>
-          <h3 id="t1"></h3>
-          <p class="take" id="k1"></p>
-        </div>
-      </div>
-      <div class="viz" id="vRings"></div>
-      <div class="row" style="margin-top: 12px">
-        <span
-          >What if the cars drive less in the rain? Usual driving in rain:
-          <span class="pill" id="milesLbl">100%</span></span
-        ><input
-          type="range"
-          id="miles"
-          min="30"
-          max="100"
-          step="5"
-          value="100"
-          aria-label="share of usual driving in rain"
-        /><span id="milesHint" style="color: var(--muted); font-size: 13px"
-          >Slide left until the empty rings disappear.</span
-        >
-      </div>
-      <p class="how">
-        Each ring is a rain crash we would expect if rain made no difference,
-        based on how many hours it actually rained. Each filled dot is a rain
-        crash that really happened.
-      </p>
-      <div class="compare">
-        <p class="lbl" style="margin: 16px 0 6px">
-          How your city compares
-          <span class="lblhint"
-            >Filled bar = rain crashes that happened. Outline = what the weather
-            predicted. Tap a city to switch.</span
-          >
+    <div class="whyhead">
+      <div>
+        <h2>Why we say that</h2>
+        <p class="intro">
+          Three pictures, one idea each. Open the ones you want to see.
         </p>
-        <div id="vCompare"></div>
+      </div>
+      <button class="ctl" id="openAll" type="button">Open all three</button>
+    </div>
+
+    <div class="card xc" id="cardRings">
+      <h3 class="xhd">
+        <button class="xh" type="button" aria-expanded="false" aria-controls="bodyRings">
+          <span class="num" aria-hidden="true">1</span>
+          <span class="xt"><span class="xtitle" id="t1"></span><span class="take" id="k1"></span></span>
+          <span class="stat" id="s1"></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+      </h3>
+      <div class="xb" id="bodyRings">
+        <div class="whatif">
+          <span class="tag">What if</span>
+          <label for="miles">the cars drive less when it rains? Usual driving in rain:</label>
+          <span class="pill" id="milesLbl">100%</span>
+          <input type="range" id="miles" min="30" max="100" step="5" value="100" />
+          <span class="hint" id="milesHint">Slide left until the empty rings disappear.</span>
+        </div>
+        <div class="ringwrap" id="ringWrap">
+          <div class="viz" id="vRings"></div>
+          <div class="ringkey" id="ringKey"></div>
+        </div>
+        <p class="how">
+          Each ring is a rain crash we would expect if rain made no difference,
+          based on how many hours it actually rained. Each filled dot is a rain
+          crash that really happened.
+        </p>
+        <div class="compare">
+          <p class="lbl" style="margin: 16px 0 6px">
+            How your city compares
+            <span class="lblhint"
+              >Filled bar = rain crashes that happened. Outline = what the
+              weather predicted. Tap a city to switch.</span
+            >
+          </p>
+          <div id="vCompare"></div>
+        </div>
       </div>
     </div>
 
-    <div class="card" id="cardInjury">
-      <div class="ch">
-        <div class="ic" id="icInjury"></div>
-        <div>
-          <h3 id="t2"></h3>
-          <p class="take" id="k2"></p>
-        </div>
+    <div class="card xc" id="cardInjury">
+      <h3 class="xhd">
+        <button class="xh" type="button" aria-expanded="false" aria-controls="bodyInjury">
+          <span class="num" aria-hidden="true">2</span>
+          <span class="xt"><span class="xtitle" id="t2"></span><span class="take" id="k2"></span></span>
+          <span class="stat" id="s2"></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+      </h3>
+      <div class="xb" id="bodyInjury">
+        <div class="viz people" id="vPeople"></div>
+        <p class="how" id="h2note"></p>
       </div>
-      <div class="viz people" id="vPeople"></div>
-      <p class="how" id="h2note"></p>
     </div>
 
-    <div class="card" id="cardMonths">
-      <div class="ch">
-        <div class="ic" id="icMonths"></div>
-        <div>
-          <h3 id="t3"></h3>
-          <p class="take" id="k3"></p>
-        </div>
+    <div class="card xc" id="cardMonths">
+      <h3 class="xhd">
+        <button class="xh" type="button" aria-expanded="false" aria-controls="bodyMonths">
+          <span class="num" aria-hidden="true">3</span>
+          <span class="xt"><span class="xtitle" id="t3"></span><span class="take" id="k3"></span></span>
+          <span class="stat" id="s3"></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+      </h3>
+      <div class="xb" id="bodyMonths">
+        <div class="viz" id="vMonths"></div>
+        <p class="how" id="h3note"></p>
       </div>
-      <div class="viz" id="vMonths"></div>
-      <p class="how" id="h3note"></p>
     </div>
 
     <h2 style="font-size: 20px; margin-top: 26px">What this cannot tell you</h2>

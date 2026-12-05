@@ -1,0 +1,525 @@
+/* Robotaxi Rain Check only (Hypothesis 3, weather). Solomon Azariah.
+   Loaded after global.css by templates/rain_check.html, so nothing here reaches the other pages.
+   These rules come from the usability sessions: larger headline numbers, a heavier thin data notice,
+   numbered pictures that open on demand, lighter ring and figure grids, and the choice kept in view. */
+
+/* ---------- the choice stays in view once the pickers scroll away ---------- */
+.nowbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.nowin {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 8px max(20px, env(safe-area-inset-right, 0px)) 8px
+    max(20px, env(safe-area-inset-left, 0px));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.nowcity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 15px;
+  min-width: 0;
+}
+.nowcity svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.nowcity span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nowwx {
+  display: flex;
+  gap: 4px;
+}
+.nowwx button {
+  width: 38px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.nowwx button svg {
+  width: 22px;
+  height: 22px;
+  opacity: 0.5;
+}
+.nowwx button.on svg {
+  opacity: 1;
+}
+.nowwx button.on[data-w="0"] {
+  background: var(--clearbg);
+  border-color: var(--clear);
+}
+.nowwx button.on[data-w="1"] {
+  background: var(--cloudybg);
+  border-color: var(--cloudy);
+}
+.nowwx button.on[data-w="2"] {
+  background: var(--rainbg);
+  border-color: var(--rain);
+}
+.nowchg {
+  margin-left: auto;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--rain);
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nowchg:hover {
+  text-decoration: underline;
+}
+
+/* ---------- map: the replay is a quiet text control, apart from the city chips ---------- */
+.maphist {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+.histbtn {
+  font: inherit;
+  font-weight: 600;
+  color: var(--text2);
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.histbtn:hover {
+  color: var(--rain);
+}
+
+/* ---------- answer: the two numbers nobody should miss ---------- */
+.score {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 14px 0 14px;
+}
+.score[hidden] {
+  display: none;
+}
+.score .sn {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.score .sn b {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: clamp(44px, 7vw, 68px);
+  line-height: 0.95;
+  color: var(--rain);
+  font-variant-numeric: tabular-nums;
+}
+.score .sn.exp b {
+  color: transparent;
+  -webkit-text-stroke: 1.6px var(--rain);
+}
+.score .sn span {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 190px;
+  line-height: 1.3;
+}
+.score .vs {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--muted);
+  padding-bottom: 8px;
+}
+
+/* thin data: a notice with weight, not a small pill */
+.sure.warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--warn);
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg);
+  max-width: 760px;
+  line-height: 1.45;
+}
+.sure.warn b {
+  color: var(--warn);
+}
+.sure.warn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 1px;
+  color: var(--warn);
+}
+
+/* each tile points at its picture */
+.tile .tlink {
+  margin-top: auto;
+  align-self: flex-start;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rain);
+  background: none;
+  border: 0;
+  padding: 6px 0 0;
+  cursor: pointer;
+}
+.tile .tlink::after {
+  content: " ↓";
+}
+.tile .tlink:hover {
+  text-decoration: underline;
+}
+
+/* ---------- why: three numbered pictures that open on demand ---------- */
+.whyhead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.whyhead .intro {
+  margin: 0;
+}
+.card.xc {
+  padding: 0;
+  overflow: hidden;
+  scroll-margin-top: 64px;
+}
+.card .xhd {
+  margin: 0;
+  font-size: inherit;
+}
+.xh {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 16px 20px;
+  cursor: pointer;
+}
+.xh:hover {
+  background: color-mix(in srgb, var(--rain) 5%, transparent);
+}
+.xh:focus-visible {
+  outline-offset: -3px;
+}
+.xh .num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--card);
+  font-weight: 700;
+  font-size: 16px;
+}
+.xh .xt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.xh .xtitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.xh .take {
+  font-weight: 400;
+}
+.xh .stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  text-align: right;
+  white-space: nowrap;
+}
+.xh .stat .sv {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.xh .stat b {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--rain);
+  font-variant-numeric: tabular-nums;
+}
+.xh .stat i {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text2);
+}
+.xh .stat small {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.xh .chev {
+  width: 22px;
+  height: 22px;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.xc.open .xh .chev {
+  transform: rotate(180deg);
+}
+.xb {
+  display: none;
+  padding: 4px 20px 20px;
+  border-top: 1px solid var(--line);
+}
+.xc.open .xb {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xh .chev {
+    transition: none;
+  }
+}
+
+.xb > .viz:first-child {
+  margin-top: 14px;
+}
+
+/* picture 1: the what if control sits on top, the counts sit beside the rings */
+.whatif {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 14px 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--rainbg);
+  font-size: 14px;
+  color: var(--ink);
+}
+.whatif .tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card);
+  background: var(--rain);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.whatif input[type="range"] {
+  accent-color: var(--rain);
+  width: 190px;
+  max-width: 100%;
+}
+.whatif .hint {
+  font-size: 13px;
+  color: var(--text2);
+}
+.ringwrap {
+  display: flex;
+  align-items: center;
+  gap: 16px 40px;
+  flex-wrap: wrap;
+}
+.ringwrap .viz {
+  flex: 0 1 auto;
+}
+.card #vRings svg {
+  max-width: 100%;
+  height: auto;
+}
+.ringkey {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.ringkey .rk {
+  display: grid;
+  grid-template-columns: 20px minmax(2ch, auto) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  font-size: 14.5px;
+  color: var(--text2);
+  line-height: 1.3;
+}
+.ringkey .rk b {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ringkey .sw {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rain);
+}
+.ringkey .sw.full {
+  background: var(--rain);
+}
+.ringkey .rk.tot {
+  grid-template-columns: 20px minmax(2ch, auto) minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.ringkey .rk.tot b {
+  grid-column: 2;
+  font-size: 24px;
+  color: var(--text2);
+}
+
+/* picture 2: three weathers side by side, rate first, base right under it */
+.people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  flex-direction: unset;
+}
+.pcol {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px 16px;
+  min-width: 0;
+}
+.pcol.on {
+  border-color: var(--wc);
+  box-shadow: inset 0 3px 0 var(--wc);
+}
+.pcol .ph {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 15px;
+}
+.pcol .ph svg {
+  width: 22px;
+  height: 22px;
+}
+.pcol .prate {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text2);
+}
+.pcol .prate b {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.pcol .pbase {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 4px 0 12px;
+  line-height: 1.45;
+  min-height: 2.9em;
+}
+.card .people .pcol > svg {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 760px) {
+  .xh {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .xh .stat {
+    display: none;
+  }
+  .xh .num {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+  .score {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .score .vs {
+    padding: 2px 0;
+  }
+  .xh .xtitle {
+    font-size: 16.5px;
+  }
+  .xb {
+    padding: 4px 16px 16px;
+  }
+  .people {
+    grid-template-columns: 1fr;
+  }
+  .nowchg {
+    font-size: 13px;
+  }
+  .score .sn span {
+    max-width: 150px;
+  }
+}
