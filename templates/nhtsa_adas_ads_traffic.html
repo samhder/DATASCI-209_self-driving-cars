@@ -1,32 +1,263 @@
-{% extends "layout.html" %} {% block title %}ADS/ADAS Incidents vs.
-Traffic{%endblock %} {% block head %} {{ super() }}
+
+{% extends "layout.html" %}
+
+{% block title %}
+H2: When Do Automated Vehicle Incidents Occur?
+{% endblock %}
+
+{% block head %}
+{{ super() }}
 <link
-  rel="stylesheet"
-  href="{{ url_for('static', filename='css/adas-ads-traffic.css') }}"
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/adas-ads-traffic.css') }}"
 />
-{% endblock %} {% block body %}
+{% endblock %}
+
+{% block body %}
+
 <main class="wrap traffic-page">
-  <h1>ADS/ADAS Incidents vs. General Traffic...</h1>
 
-  <p class="description">
-    Explore how the hourly distribution of reported ADS/ADAS incidents compares
-    with general traffic volume. Filter by date, region, technology, and
-    manufacturer.
-  </p>
+    <!-- ======================================================
+         1. TITLE AND INTRODUCTION
+         ====================================================== -->
 
-  <div id="traffic-chart"></div>
+    <header class="h2-intro">
+        <h1>H2: When Do Automated Vehicle Incidents Occur?</h1>
 
-  <p class="methodology">
-    Percentages represent the hourly distribution within each dataset. They do
-    not represent crash risk per vehicle or per mile driven.
-  </p>
+        <p class="h2-subtitle">
+            Comparing hourly distributions of reported ADS and ADAS
+            incidents with general traffic volume.
+        </p>
+
+        <p class="h2-description">
+            Do reported automated vehicle incidents follow the same daily
+            patterns as general traffic? Explore how these distributions
+            vary by time period, region, technology, and manufacturer.
+        </p>
+    </header>
+
+
+    <!-- ======================================================
+         2. INTERACTIVE VISUALIZATION
+         ====================================================== -->
+
+    <div id="traffic-chart"></div>
+
+
+    <!-- ======================================================
+         3. VISUALIZATION INSTRUCTIONS
+         ====================================================== -->
+
+    <section class="h2-guide">
+
+        <h2>How to Use This Visualization</h2>
+
+        <div class="h2-guide-grid">
+
+            <!-- Hourly Distributions -->
+
+            <article class="h2-guide-card">
+
+                <svg class="h2-guide-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M3 3v18h18"/>
+                    <path d="m6 15 5-6 4 4 6-8"/>
+                </svg>
+
+                <h3>Hourly Distributions</h3>
+
+                <p>
+                    Each displayed distribution is independently
+                    normalized to 100%, allowing daily patterns
+                    to be compared regardless of differences
+                    in total volume.
+                </p>
+
+            </article>
+
+
+            <!-- Interactive Filters -->
+
+            <article class="h2-guide-card">
+
+                <svg class="h2-guide-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16"/>
+                    <circle cx="8" cy="6" r="2" fill="#111827"/>
+                    <circle cx="16" cy="12" r="2" fill="#111827"/>
+                    <circle cx="10" cy="18" r="2" fill="#111827"/>
+                </svg>
+
+                <h3>Interactive Filters</h3>
+
+                <p>
+                    Date and region filters affect both datasets.
+                    Technology and manufacturer filters affect
+                    reported incidents only.
+                </p>
+
+            </article>
+
+
+            <!-- Comparison Mode -->
+
+            <article class="h2-guide-card">
+
+                <svg class="h2-guide-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <rect x="2" y="4" width="9" height="16" rx="2"/>
+                    <rect x="13" y="4" width="9" height="16" rx="2"/>
+                    <path d="m4 15 2-5 3 3M15 14l2-4 3 6"/>
+                </svg>
+
+                <h3>Comparison Mode</h3>
+
+                <p>
+                    Compare two independent filter selections
+                    using a shared Y-axis. Select a chart to
+                    edit its filters, or click outside to
+                    deselect it.
+                </p>
+
+            </article>
+
+
+            <!-- Explore the Data -->
+
+            <article class="h2-guide-card">
+
+                <svg class="h2-guide-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="m4 3 15 10-7 1-3 7z"/>
+                    <path d="m12 14 4 7"/>
+                </svg>
+
+                <h3>Explore the Data</h3>
+
+                <p>
+                    Hover over the chart to see hourly percentages
+                    and counts. Click information icons to view
+                    complete region and manufacturer lists.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         4. DATA SOURCES AND DEFINITIONS
+         ====================================================== -->
+
+    <section class="h2-sources">
+
+        <h2>Data Sources and Definitions</h2>
+
+        <p>
+            <strong>Reported Incidents:</strong>
+
+            <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting"
+               target="_blank"
+               rel="noopener noreferrer">
+                NHTSA Standing General Order on Crash Reporting (SGO)
+            </a>
+        </p>
+
+        <p>
+            <strong>General Traffic:</strong>
+
+            <a href="https://highways.fhwa.dot.gov/policy/policy-information/data-programs/tmas"
+               target="_blank"
+               rel="noopener noreferrer">
+                FHWA Travel Monitoring Analysis System (TMAS)
+            </a>
+        </p>
+
+        <dl class="h2-definitions">
+
+            <dt>ADS — Automated Driving Systems</dt>
+
+            <dd>
+                SAE Levels 3–5 driving automation systems capable
+                of performing the complete dynamic driving task
+                under their applicable operating conditions.
+            </dd>
+
+            <dt>ADAS — Advanced Driver Assistance Systems</dt>
+
+            <dd>
+                In this dataset, SAE Level 2 driving automation
+                systems that assist with both steering and speed
+                control while requiring driver supervision.
+            </dd>
+
+        </dl>
+
+
+        <!-- Interpretation and Limitations -->
+
+        <aside class="h2-limitation">
+
+            <h3>Distribution Does Not Equal Risk</h3>
+
+            <p>
+                General traffic volume is not a measure of ADS-
+                or ADAS-specific driving exposure. Differences
+                between these distributions should not be
+                interpreted as differences in crash rates,
+                crash probabilities, or relative safety.
+            </p>
+
+        </aside>
+
+        <p class="h2-data-note">
+            Reporting requirements, manufacturer reporting
+            capabilities, missing incident information, and
+            traffic monitoring coverage may influence the
+            observed distributions.
+        </p>
+
+    </section>
+
 </main>
 
 
+<!-- ==========================================================
+     5. OBSERVABLE RUNTIME INTEGRATION
+     ========================================================== -->
+
 <script type="module">
+
     const container = document.querySelector("#traffic-chart");
 
     try {
+
         const { Runtime } =
             await import("https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/+esm");
 
@@ -38,6 +269,7 @@ Traffic{%endblock %} {% block head %} {{ super() }}
 
         // Maintain an active observation of the chart cell.
         module.variable({
+
             fulfilled(chart) {
                 container.replaceChildren(chart);
             },
@@ -46,12 +278,16 @@ Traffic{%endblock %} {% block head %} {{ super() }}
                 console.error("Chart evaluation failed:", error);
                 container.textContent = `Chart error: ${error.message}`;
             }
+
         }).define(["chart"], chart => chart);
 
     } catch (error) {
+
         console.error("Observable initialization failed:", error);
         container.textContent = `Initialization error: ${error.message}`;
+
     }
+
 </script>
 
 {% endblock %}

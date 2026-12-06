@@ -1,3 +1,8 @@
+
+/* ==========================================================
+   1. PAGE LAYOUT
+   ========================================================== */
+
 .traffic-page {
     padding-top: 20px;
 }
@@ -12,6 +17,53 @@
     color: var(--text2);
     font-size: 17px;
 }
+
+
+/* ==========================================================
+   2. TITLE AND INTRODUCTION
+   ========================================================== */
+
+.h2-intro,
+.h2-guide,
+.h2-sources {
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.h2-intro {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.h2-intro h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.h2-subtitle {
+    margin: 0 0 20px;
+    color: var(--text2);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.h2-description {
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--text2);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   3. INTERACTIVE VISUALIZATION
+   ========================================================== */
 
 #traffic-chart {
     width: 100%;
@@ -28,6 +80,11 @@
     width: 100%;
     height: auto;
 }
+
+
+/* ==========================================================
+   4. VISUALIZATION FILTERS
+   ========================================================== */
 
 .traffic-filter {
     color: var(--ink);
@@ -53,9 +110,161 @@
     outline-offset: 2px;
 }
 
+
+/* ==========================================================
+   5. VISUALIZATION INSTRUCTIONS
+   ========================================================== */
+
+.h2-guide {
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+.h2-guide h2,
+.h2-sources h2 {
+    margin: 0 0 18px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.h2-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.h2-guide-card {
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.h2-guide-icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 12px;
+    color: #60a5fa;
+}
+
+.h2-guide-card h3 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.h2-guide-card p {
+    margin: 0;
+    color: var(--text2);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   6. DATA SOURCES AND DEFINITIONS
+   ========================================================== */
+
+.h2-sources {
+    margin-top: 32px;
+    margin-bottom: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--text2);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.h2-sources p {
+    margin: 0 0 12px;
+}
+
+.h2-sources a {
+    color: #93c5fd;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.h2-sources a:hover {
+    color: #bfdbfe;
+}
+
+.h2-sources a:focus-visible {
+    outline: 2px solid var(--rain);
+    outline-offset: 3px;
+}
+
+.h2-definitions {
+    margin: 24px 0;
+}
+
+.h2-definitions dt {
+    margin-top: 12px;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.h2-definitions dd {
+    margin: 4px 0 12px;
+    color: var(--text2);
+}
+
+
+/* ==========================================================
+   7. INTERPRETATION AND LIMITATIONS
+   ========================================================== */
+
+.h2-limitation {
+    margin: 24px 0 16px;
+    padding: 16px 20px;
+    border-left: 3px solid #fbbf24;
+    border-radius: 4px;
+    background: rgba(251, 191, 36, 0.07);
+}
+
+.h2-limitation h3 {
+    margin: 0 0 8px;
+    color: #fbbf24;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.h2-limitation p {
+    margin: 0;
+    color: var(--text2);
+}
+
+.h2-data-note {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
 .methodology {
     margin: 10px 0 0;
     color: var(--muted);
     font-size: 13px;
     line-height: 1.5;
+}
+
+
+/* ==========================================================
+   8. RESPONSIVE WEBSITE LAYOUT
+   ========================================================== */
+
+@media (max-width: 600px) {
+    .h2-guide-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .h2-guide-card {
+        padding: 16px;
+    }
+
+    .h2-intro {
+        margin-bottom: 20px;
+    }
 }
