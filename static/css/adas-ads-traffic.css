@@ -15,6 +15,12 @@
 
 #traffic-chart {
     width: 100%;
+    background-color: #ffffff;
+    color: #1e293b;
+    color-scheme: light;
+    border-radius: 8px;
+    padding: 16px;
+    box-sizing: border-box;
 }
 
 #traffic-chart .traffic-chart-svg {

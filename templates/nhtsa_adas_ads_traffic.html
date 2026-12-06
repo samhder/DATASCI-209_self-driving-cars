@@ -22,32 +22,36 @@ Traffic{%endblock %} {% block head %} {{ super() }}
   </p>
 </main>
 
+
 <script type="module">
-  const container = document.querySelector("#traffic-chart");
+    const container = document.querySelector("#traffic-chart");
 
-  try {
-    const { Runtime, Inspector } =
-      await import("https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/+esm");
+    try {
+        const { Runtime } =
+            await import("https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/+esm");
 
-    const { default: define } =
-      await import("{{ url_for('static', filename='js/nhtsa-adas-ads-traffic.js') }}");
+        const { default: define } =
+            await import("{{ url_for('static', filename='js/nhtsa-adas-ads-traffic.js') }}");
 
-    const runtime = new Runtime();
+        const runtime = new Runtime();
+        const module = runtime.module(define);
 
-    const module = runtime.module(define);
+        // Maintain an active observation of the chart cell.
+        module.variable({
+            fulfilled(chart) {
+                container.replaceChildren(chart);
+            },
 
-    module
-      .value("chart")
-      .then((chart) => {
-        container.replaceChildren(chart);
-      })
-      .catch((error) => {
-        console.error("Chart evaluation failed:", error);
-        container.textContent = `Chart error: ${error.message}`;
-      });
-  } catch (error) {
-    console.error("Observable initialization failed:", error);
-    container.textContent = `Initialization error: ${error.message}`;
-  }
+            rejected(error) {
+                console.error("Chart evaluation failed:", error);
+                container.textContent = `Chart error: ${error.message}`;
+            }
+        }).define(["chart"], chart => chart);
+
+    } catch (error) {
+        console.error("Observable initialization failed:", error);
+        container.textContent = `Initialization error: ${error.message}`;
+    }
 </script>
+
 {% endblock %}
