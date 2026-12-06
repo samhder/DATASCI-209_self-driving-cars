@@ -28,7 +28,7 @@
 
 .waymo-page h1 {
   margin: 0 0 -16px;
-  font-family: var(--font-head);
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
   font-size: clamp(28px, 4vw, 40px);
   font-weight: 700;
   line-height: 1.1;
