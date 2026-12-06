@@ -13,21 +13,21 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
         const headerHeight = 155;
 
         const colors = {
-            ads: "#2563eb",
-            adas: "#f97316",
-            traffic: "#9ca3af",
-            grid: "#dddddd",
-            header: "#f8fafc",
-            border: "#cbd5e1",
-            primaryText: "#1e293b",
-            secondaryText: "#475569",
-            disabled: "#94a3b8",
-            disabledBackground: "#e2e8f0",
-            divider: "#e2e8f0",
-            warningBackground: "#fff7ed",
-            warningBorder: "#fdba74",
-            warningText: "#9a3412",
-            warningIcon: "#b45309"
+            ads: "#6aa6ff",
+            adas: "#fb923c",
+            traffic: "#aab3bd",
+            grid: "#344256",
+            header: "#161f2b",
+            border: "#475569",
+            primaryText: "#e3ebf6",
+            secondaryText: "#b3bdc9",
+            disabled: "#8793a1",
+            disabledBackground: "#232c38",
+            divider: "#344256",
+            warningBackground: "#3a2f18",
+            warningBorder: "#b7791f",
+            warningText: "#f2ca80",
+            warningIcon: "#e2b25a"
         };
 
         const strokeWidths = {
@@ -48,9 +48,9 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
             topOffset: 12,
             markerRadius: 5,
             markerStrokeWidth: 2.5,
-            guideColor: "#64748b",
+            guideColor: "#94a3b8",
             guideDashArray: "4 4",
-            background: "#fff",
+            background: "#161f2b",
             border: colors.border,
             shadowOpacity: 0.08
         };
@@ -128,6 +128,8 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
             .style("width", "100%")
             .style("max-width", "900px")
             .style("margin", "0 auto")
+            .style("color", colors.primaryText)
+            .style("fill", colors.primaryText)
             .style("font-family", "system-ui, sans-serif");
 
         const header = root.append("div")
@@ -181,7 +183,8 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
                 .style("padding", "7px")
                 .style("border", `1px solid ${colors.border}`)
                 .style("border-radius", "5px")
-                .style("background", "white")
+                .style("background", colors.header)
+                .style("color", colors.primaryText)
                 .style("box-sizing", "border-box")
                 .style("font-family", "system-ui, sans-serif")
                 .style("font-size", "13px");
@@ -323,7 +326,7 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
             .attr("width", sliderWidth)
             .attr("height", sliderHeight)
             .attr("rx", 4)
-            .attr("fill", "#e2e8f0");
+            .attr("fill", colors.disabledBackground);
 
         dateSlider.selectAll(".quarter-tick")
             .data(d3.range(availableDates.length + 1))
@@ -459,7 +462,7 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
                         "background",
                         !enabled
                             ? colors.disabledBackground
-                            : selected ? "#fff" : "#f1f5f9"
+                            : selected ? "#24395a" : colors.disabledBackground
                     )
                     .style(
                         "border",
@@ -469,7 +472,7 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
                     )
                     .style(
                         "color",
-                        enabled ? "#334155" : colors.disabled
+                        enabled ? colors.primaryText : colors.disabled
                     )
                     .style(
                         "font-weight",
@@ -551,7 +554,7 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
                 .style(
                     "box-shadow",
                     compare && highlighted
-                        ? "0 0 0 2px #2563eb, 0 0 9px #2563eb33"
+                        ? "0 0 0 2px #6aa6ff, 0 0 9px #6aa6ff33"
                         : "none"
                 );
 
@@ -1229,11 +1232,11 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
                 .style("display", "none")
                 .style("position", "absolute")
                 .style("z-index", "20")
-                .style("background", "white")
+                .style("background", colors.header)
                 .style("color", colors.primaryText)
                 .style("border", `1px solid ${colors.border}`)
                 .style("border-radius", "6px")
-                .style("box-shadow", "0 4px 16px #0f172a26")
+                .style("box-shadow", "0 4px 16px #00000066")
                 .style("padding", "10px")
                 .style("font-size", "12px")
                 .style("max-height", "220px")
@@ -1359,7 +1362,7 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
                 .attr("width", summaryPanelWidth)
                 .attr("height", summaryPanelHeight)
                 .attr("rx", 6)
-                .attr("fill", "white")
+                .attr("fill", colors.header)
                 .attr("stroke", colors.border);
 
             legendPanel.append("text")
@@ -1442,7 +1445,7 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
                 );
 
             xAxis.select(".domain")
-                .attr("stroke", "#888");
+                .attr("stroke", colors.secondaryText);
 
             xAxis.selectAll("text")
                 .style("text-anchor", "middle")
@@ -2196,7 +2199,7 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
                 .attr("y", 3)
                 .attr("width", tc.width)
                 .attr("rx", 7)
-                .attr("fill", "#0f172a")
+                .attr("fill", "#000000")
                 .attr("opacity", tc.shadowOpacity);
 
             const tooltipBackground = tooltip.append("rect")
@@ -2559,7 +2562,7 @@ const _7 = function chart(d3, traffic, incidents, invalidation) {
                     panel.style(
                         "box-shadow",
                         on
-                            ? "0 0 0 2px #2563eb, 0 0 10px #2563eb33"
+                            ? "0 0 0 2px #6aa6ff, 0 0 10px #6aa6ff33"
                             : "none"
                     );
 

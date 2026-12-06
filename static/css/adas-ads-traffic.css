@@ -67,9 +67,9 @@
 
 #traffic-chart {
     width: 100%;
-    background-color: #ffffff;
-    color: #1e293b;
-    color-scheme: light;
+    background-color: #0e141c;
+    color: #e3ebf6;
+    color-scheme: dark;
     border-radius: 8px;
     padding: 16px;
     box-sizing: border-box;
